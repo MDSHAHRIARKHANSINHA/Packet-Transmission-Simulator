@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Packet Transmission Simulator 2.0</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="topbar">
+
+        <div class="brand">
+
+            <div class="logo">
+                ◈
+            </div>
+
+            <div>
+                <h2>PACKET TRANSMISSION</h2>
+                <span>SIMULATOR 2.0 • DATA COMMUNICATION</span>
+            </div>
+
+        </div>
+
+        <div class="system-status">
+            <span class="pulse"></span>
+            <span id="systemStatus">SYSTEM READY</span>
+        </div>
+
+    </header>
+
+
+    <!-- ================= NAVIGATION ================= -->
+
+    <nav class="tabs">
+
+        <button class="tab active" data-tab="dashboard">
+            Dashboard
+        </button>
+
+        <button class="tab" data-tab="simulation">
+            Live Simulation
+        </button>
+
+        <button class="tab" data-tab="experiments">
+            Experiments
+        </button>
+
+        <button class="tab" data-tab="theory">
+            Theory Mode
+        </button>
+
+        <button class="tab" data-tab="monitor">
+            Packet Monitor
+        </button>
+
+    </nav>
+
+
+    <main>
+
+
+        <!-- ================================================= -->
+        <!-- DASHBOARD -->
+        <!-- ================================================= -->
+
+        <section id="dashboard" class="page active">
+
+            <div class="hero">
+
+                <div>
+
+                    <p class="eyebrow">
+                        REAL-TIME NETWORK ANALYTICS
+                    </p>
+
+                    <h1>
+                        Packet Transmission Control Center
+                    </h1>
+
+                    <p class="description">
+                        Visualize packet creation, transmission,
+                        propagation delay, packet loss and network
+                        performance in real time.
+                    </p>
+
+                </div>
+
+                <div class="scenario-box">
+
+                    <span>ACTIVE SCENARIO</span>
+
+                    <strong id="dashboardScenario">
+                        Normal Network
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- METRICS -->
+
+            <div class="metric-grid">
+
+                <div class="metric-card">
+
+                    <span>Total Packets</span>
+
+                    <strong id="dashboardTotal">
+                        0
+                    </strong>
+
+                    <small>
+                        Generated
+                    </small>
+
+                </div>
+
+
+                <div class="metric-card success">
+
+                    <span>Delivered</span>
+
+                    <strong id="dashboardDelivered">
+                        0
+                    </strong>
+
+                    <small>
+                        Successful
+                    </small>
+
+                </div>
+
+
+                <div class="metric-card danger">
+
+                    <span>Lost</span>
+
+                    <strong id="dashboardLost">
+                        0
+                    </strong>
+
+                    <small>
+                        Dropped
+                    </small>
+
+                </div>
+
+
+                <div class="metric-card">
+
+                    <span>Loss Rate</span>
+
+                    <strong id="dashboardLoss">
+                        0%
+                    </strong>
+
+                    <small>
+                        Actual Result
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- TWO COLUMNS -->
+
+            <div class="two-columns">
+
+                <!-- NETWORK HEALTH -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <h2>
+                            Network Health
+                        </h2>
+
+                        <span
+                            id="healthLabel"
+                            class="health excellent">
+                            EXCELLENT
+                        </span>
+
+                    </div>
+
+                    <div class="health-bar">
+
+                        <div id="healthProgress"></div>
+
+                    </div>
+
+                    <div class="health-info">
+
+                        <span>
+                            Total Delay
+                            <b id="dashboardDelay">
+                                0 ms
+                            </b>
+                        </span>
+
+                        <span>
+                            Delivery Rate
+                            <b id="dashboardDelivery">
+                                0%
+                            </b>
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PARAMETERS -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <h2>
+                            Current Parameters
+                        </h2>
+
+                        <span class="live">
+                            ● LIVE
+                        </span>
+
+                    </div>
+
+                    <div
+                        id="parameterSummary"
+                        class="parameter-summary">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PERFORMANCE GRAPH -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h2>
+                        Performance Timeline
+                    </h2>
+
+                    <span id="chartMessage">
+                        Waiting for simulation
+                    </span>
+
+                </div>
+
+                <canvas
+                    id="performanceChart"
+                    height="200">
+                </canvas>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!-- SIMULATION -->
+        <!-- ================================================= -->
+
+        <section id="simulation" class="page">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        LIVE SIMULATION
+                    </p>
+
+                    <h1>
+                        Network Transmission Lab
+                    </h1>
+
+                </div>
+
+                <span
+                    id="simulationState"
+                    class="health excellent">
+                    READY
+                </span>
+
+            </div>
+
+
+            <!-- CONTROL PANEL -->
+
+            <div class="panel">
+
+                <div class="control-grid">
+
+
+                    <label>
+                        Packet Size (Bytes)
+
+                        <input
+                            type="number"
+                            id="packetSize"
+                            value="1000"
+                            min="1">
+
+                    </label>
+
+
+                    <label>
+                        Bandwidth (Mbps)
+
+                        <input
+                            type="number"
+                            id="bandwidth"
+                            value="10"
+                            min="0.1"
+                            step="0.1">
+
+                    </label>
+
+
+                    <label>
+                        Distance (km)
+
+                        <input
+                            type="number"
+                            id="distance"
+                            value="100"
+                            min="1">
+
+                    </label>
+
+
+                    <label>
+                        Propagation Speed (km/s)
+
+                        <input
+                            type="number"
+                            id="propagationSpeed"
+                            value="200000"
+                            min="1">
+
+                    </label>
+
+
+                    <label>
+                        Packet Loss Probability (%)
+
+                        <input
+                            type="number"
+                            id="lossProbability"
+                            value="10"
+                            min="0"
+                            max="100">
+
+                    </label>
+
+
+                    <label>
+                        Number of Packets
+
+                        <input
+                            type="number"
+                            id="packetCount"
+                            value="20"
+                            min="1"
+                            max="200">
+
+                    </label>
+
+
+                    <label>
+                        Network Scenario
+
+                        <select id="scenario">
+
+                            <option value="normal">
+                                Normal Network
+                            </option>
+
+                            <option value="congested">
+                                Congested Network
+                            </option>
+
+                            <option value="latency">
+                                High Latency
+                            </option>
+
+                            <option value="unstable">
+                                Unstable Network
+                            </option>
+
+                        </select>
+
+                    </label>
+
+
+                    <label>
+                        Simulation Speed
+
+                        <select id="simulationSpeed">
+
+                            <option value="0.5">
+                                Slow
+                            </option>
+
+                            <option
+                                value="1"
+                                selected>
+                                Normal
+                            </option>
+
+                            <option value="2">
+                                Fast
+                            </option>
+
+                        </select>
+
+                    </label>
+
+                </div>
+
+
+                <div class="button-row">
+
+                    <button
+                        id="startButton"
+                        class="btn primary">
+
+                        ▶ START
+
+                    </button>
+
+
+                    <button
+                        id="pauseButton"
+                        class="btn secondary">
+
+                        Ⅱ PAUSE
+
+                    </button>
+
+
+                    <button
+                        id="resetButton"
+                        class="btn danger">
+
+                        ↻ RESET
+
+                    </button>
+
+
+                    <button
+                        id="explainButton"
+                        class="btn secondary">
+
+                        ✦ EXPLAIN CALCULATION
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- NETWORK TOPOLOGY -->
+
+            <div class="panel topology-panel">
+
+                <div class="network">
+
+
+                    <!-- SOURCE -->
+
+                    <div class="network-node">
+
+                        <div class="node-icon">
+                            💻
+                        </div>
+
+                        <b>
+                            PC-01
+                        </b>
+
+                        <small>
+                            SOURCE
+                        </small>
+
+                        <em>
+                            ONLINE
+                        </em>
+
+                    </div>
+
+
+                    <!-- CONNECTION -->
+
+                    <div class="connection">
+
+                        <div class="connection-line">
+                        </div>
+
+                        <div id="laneOne">
+                        </div>
+
+                        <small>
+                            TRANSMISSION
+                        </small>
+
+                    </div>
+
+
+                    <!-- ROUTER -->
+
+                    <div class="network-node router">
+
+                        <div class="node-icon">
+                            🌐
+                        </div>
+
+                        <b>
+                            ROUTER-01
+                        </b>
+
+                        <small>
+                            NETWORK NODE
+                        </small>
+
+                        <em>
+                            ACTIVE
+                        </em>
+
+                    </div>
+
+
+                    <!-- CONNECTION -->
+
+                    <div class="connection">
+
+                        <div class="connection-line">
+                        </div>
+
+                        <div id="laneTwo">
+                        </div>
+
+                        <small>
+                            PROPAGATION
+                        </small>
+
+                    </div>
+
+
+                    <!-- DESTINATION -->
+
+                    <div class="network-node">
+
+                        <div class="node-icon">
+                            🖥️
+                        </div>
+
+                        <b>
+                            SERVER-01
+                        </b>
+
+                        <small>
+                            DESTINATION
+                        </small>
+
+                        <em>
+                            READY
+                        </em>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACTIVE PACKET -->
+
+                <div class="active-packet">
+
+                    <span>
+                        ACTIVE PACKET
+                    </span>
+
+                    <strong id="activePacket">
+                        —
+                    </strong>
+
+                    <span id="packetStage">
+                        Waiting...
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- DELAY CARDS -->
+
+            <div class="delay-grid">
+
+
+                <div class="delay-card">
+
+                    <span>
+                        TRANSMISSION DELAY
+                    </span>
+
+                    <strong id="transmissionDelay">
+                        0 ms
+                    </strong>
+
+                    <small>
+                        Packet bits ÷ bandwidth
+                    </small>
+
+                </div>
+
+
+                <div class="delay-card">
+
+                    <span>
+                        PROPAGATION DELAY
+                    </span>
+
+                    <strong id="propagationDelay">
+                        0 ms
+                    </strong>
+
+                    <small>
+                        Distance ÷ speed
+                    </small>
+
+                </div>
+
+
+                <div class="delay-card">
+
+                    <span>
+                        TOTAL DELAY
+                    </span>
+
+                    <strong id="totalDelay">
+                        0 ms
+                    </strong>
+
+                    <small>
+                        Transmission + Propagation
+                    </small>
+
+                </div>
+
+
+                <div class="delay-card">
+
+                    <span>
+                        THROUGHPUT
+                    </span>
+
+                    <strong id="throughput">
+                        0 Mbps
+                    </strong>
+
+                    <small>
+                        Delivered data rate
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOG -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h2>
+                        Live Event Log
+                    </h2>
+
+                    <button
+                        id="clearLog"
+                        class="small-button">
+
+                        CLEAR
+
+                    </button>
+
+                </div>
+
+                <div id="log" class="log">
+
+                    <p>
+                        System initialized...
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!-- EXPERIMENTS -->
+        <!-- ================================================= -->
+
+        <section id="experiments" class="page">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        EXPERIMENT LAB
+                    </p>
+
+                    <h1>
+                        Analyze Network Behavior
+                    </h1>
+
+                </div>
+
+            </div>
+
+
+            <div class="experiment-grid">
+
+
+                <!-- BANDWIDTH EXPERIMENT -->
+
+                <div class="panel experiment-card">
+
+                    <h2>
+                        Experiment 01
+                    </h2>
+
+                    <h3>
+                        Bandwidth vs Transmission Delay
+                    </h3>
+
+                    <p>
+                        Observe how increasing bandwidth
+                        reduces transmission delay.
+                    </p>
+
+
+                    <label>
+                        Packet Size (Bytes)
+
+                        <input
+                            type="number"
+                            id="experimentPacketSize"
+                            value="1000">
+
+                    </label>
+
+
+                    <button
+                        id="bandwidthExperiment"
+                        class="btn primary full">
+
+                        RUN BANDWIDTH TEST
+
+                    </button>
+
+
+                    <div
+                        id="bandwidthResults"
+                        class="result-box">
+                    </div>
+
+                </div>
+
+
+
+                <!-- LOSS EXPERIMENT -->
+
+                <div class="panel experiment-card">
+
+                    <h2>
+                        Experiment 02
+                    </h2>
+
+                    <h3>
+                        Packet Loss Analysis
+                    </h3>
+
+                    <p>
+                        Compare expected and actual
+                        packet loss through repeated trials.
+                    </p>
+
+
+                    <label>
+                        Packets per Trial
+
+                        <input
+                            type="number"
+                            id="experimentPackets"
+                            value="100"
+                            min="10">
+
+                    </label>
+
+
+                    <label>
+                        Loss Probability (%)
+
+                        <input
+                            type="number"
+                            id="experimentLoss"
+                            value="20"
+                            min="0"
+                            max="100">
+
+                    </label>
+
+
+                    <button
+                        id="lossExperiment"
+                        class="btn primary full">
+
+                        RUN LOSS TEST
+
+                    </button>
+
+
+                    <div
+                        id="lossResults"
+                        class="result-box">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- EXPERIMENT GRAPH -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h2>
+                        Experiment Chart
+                    </h2>
+
+                    <span id="experimentMessage">
+                        No experiment executed
+                    </span>
+
+                </div>
+
+                <canvas
+                    id="experimentChart"
+                    height="250">
+                </canvas>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!-- THEORY -->
+        <!-- ================================================= -->
+
+        <section id="theory" class="page">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        LEARNING MODE
+                    </p>
+
+                    <h1>
+                        Data Communication Theory
+                    </h1>
+
+                </div>
+
+            </div>
+
+
+            <div class="theory-grid">
+
+
+                <article class="panel">
+
+                    <span class="step">
+                        STEP 01
+                    </span>
+
+                    <h2>
+                        Packet Creation
+                    </h2>
+
+                    <p>
+                        The source device creates a packet
+                        containing data and control information
+                        before transmission.
+                    </p>
+
+                </article>
+
+
+
+                <article class="panel">
+
+                    <span class="step">
+                        STEP 02
+                    </span>
+
+                    <h2>
+                        Transmission Delay
+                    </h2>
+
+                    <p>
+                        Transmission delay is the time required
+                        to place all packet bits onto the link.
+                    </p>
+
+                    <div class="formula">
+
+                        Tt =
+                        Packet Size (bits)
+                        /
+                        Bandwidth (bits/s)
+
+                    </div>
+
+                </article>
+
+
+
+                <article class="panel">
+
+                    <span class="step">
+                        STEP 03
+                    </span>
+
+                    <h2>
+                        Propagation Delay
+                    </h2>
+
+                    <p>
+                        Propagation delay is the time required
+                        for the signal to travel through the
+                        communication medium.
+                    </p>
+
+                    <div class="formula">
+
+                        Tp =
+                        Distance
+                        /
+                        Propagation Speed
+
+                    </div>
+
+                </article>
+
+
+
+                <article class="panel">
+
+                    <span class="step">
+                        STEP 04
+                    </span>
+
+                    <h2>
+                        Packet Loss
+                    </h2>
+
+                    <p>
+                        Packets can be lost because of
+                        congestion, transmission errors,
+                        buffer overflow or unstable links.
+                    </p>
+
+                </article>
+
+
+
+                <article class="panel">
+
+                    <span class="step">
+                        STEP 05
+                    </span>
+
+                    <h2>
+                        Total Delay
+                    </h2>
+
+                    <p>
+                        This simulator uses transmission
+                        delay plus propagation delay as the
+                        simplified total delay.
+                    </p>
+
+                    <div class="formula">
+
+                        Ttotal =
+                        Tt + Tp
+
+                    </div>
+
+                </article>
+
+
+
+                <article class="panel">
+
+                    <span class="step">
+                        STEP 06
+                    </span>
+
+                    <h2>
+                        Performance Analysis
+                    </h2>
+
+                    <p>
+                        Delivery rate, packet loss,
+                        delay and throughput are used to
+                        evaluate network performance.
+                    </p>
+
+                </article>
+
+            </div>
+
+
+            <!-- CALCULATION EXPLAINER -->
+
+            <div
+                id="calculationExplanation"
+                class="panel explanation">
+
+                <h2>
+                    Calculation Explainer
+                </h2>
+
+                <p>
+                    Run a simulation and click
+                    <b>Explain Calculation</b>
+                    to see the mathematical calculation.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!-- PACKET MONITOR -->
+        <!-- ================================================= -->
+
+        <section id="monitor" class="page">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        PACKET MONITOR
+                    </p>
+
+                    <h1>
+                        Transmission Records
+                    </h1>
+
+                </div>
+
+
+                <button
+                    id="exportButton"
+                    class="btn secondary">
+
+                    ⇩ EXPORT CSV
+
+                </button>
+
+            </div>
+
+
+            <div class="panel table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                PACKET
+                            </th>
+
+                            <th>
+                                SIZE
+                            </th>
+
+                            <th>
+                                PATH
+                            </th>
+
+                            <th>
+                                TX DELAY
+                            </th>
+
+                            <th>
+                                PROP DELAY
+                            </th>
+
+                            <th>
+                                TOTAL
+                            </th>
+
+                            <th>
+                                STATUS
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="packetTable">
+
+                        <tr>
+
+                            <td
+                                colspan="7"
+                                class="empty">
+
+                                No packet records yet.
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- TOAST -->
+
+    <div
+        id="toast"
+        class="toast">
+
+    </div>
+
+
+    <footer>
+
+        Packet Transmission Simulator 2.0
+        • Data Communication Project
+        • Educational Simulation
+
+    </footer>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
